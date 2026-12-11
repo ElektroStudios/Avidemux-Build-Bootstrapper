@@ -1,3 +1,5 @@
+![Avidemux](./images/banner.png)
+
 # Avidemux Interactive Build Bootstrapper
 
 ## Overview
@@ -256,7 +258,6 @@ Run the fast, offline target-selection and cache-coverage regression tests witho
 bash tests/test-mxe-target-selection.sh
 ```
 
-
 - **Host compatibility:** The bootstrapper has been tested on Debian 13 (Trixie) and Ubuntu 26.04 LTS. Other APT-based distributions may also work, provided that the required packages and upstream toolchain are compatible. No specific distribution version is enforced.
 - **Qt6:** The Qt6 target uses the official upstream Makefile-based Qt6 compilation and packaging script.
 - **Scope:** Produces portable Windows x64 ZIPs, not Linux binaries, ARM64/x86 builds or Windows installers.
@@ -264,7 +265,7 @@ bash tests/test-mxe-target-selection.sh
 - **Toolchain integrity:** MXE validates its package downloads through its recipes. Git revisions, patch differences and selected auxiliary files are checked; existing cached binaries are not individually rehashed. Branch-based dependencies such as NVENC are not independently pinned to immutable commits by upstream.
 - **Caching:** A new fingerprint may require a new toolchain build. Legacy MXE reuse requires a matching revision and patches. Upstream rebuilds the generated `usr/<target>/out/avidemux` installation prefix on each selected build; previous exported ZIPs remain intact. MXE and object directories can be large.
 - **Concurrency:** Upstream uses fixed compiler log paths in `/tmp`; the script serializes bootstrapper runs for one user. Concurrent manual builds or builds by different users are not supported.
-- **Validation:** ZIP and selected PE/runtime checks do not prove that every DLL, plug-in or codec is functional. Test the resulting application on Windows before distribution.
+- **Validation:** The bootstrapper validates ZIP integrity, checks key runtime files and verifies AMD64 PE headers in the main executable and selected DLLs. Generated distributions are accompanied by `build-info.txt` and `SHA256SUMS.txt`. For distribution, verify application launch, plug-ins and representative codecs on Windows separately from these automated structural checks.
 - **Network access:** `--no-install` is not a network sandbox. Normal Git acquisition and upstream builds may still access the network.
 
 Further testing and contributions are welcome.
