@@ -257,8 +257,8 @@ bash tests/test-mxe-target-selection.sh
 ```
 
 
-- **Host compatibility:** Debian and Ubuntu are the intended host families, not a guarantee of compatibility with every release. Earlier personal Qt5 scripts were used on Debian 13 and Ubuntu 24.04; this revised bootstrapper has not been independently built end-to-end on either. Other APT-based hosts are best-effort pending validation.
-- **Qt6:** The Qt6 target uses the upstream Makefile-based Qt6 packaging script and is experimental until a complete cross-build and Windows launch test are performed.
+- **Host compatibility:** The bootstrapper has been tested on Debian 13 (Trixie) and Ubuntu 26.04 LTS. Other APT-based distributions may also work, provided that the required packages and upstream toolchain are compatible. No specific distribution version is enforced.
+- **Qt6:** The Qt6 target uses the official upstream Makefile-based Qt6 compilation and packaging script.
 - **Scope:** Produces portable Windows x64 ZIPs, not Linux binaries, ARM64/x86 builds or Windows installers.
 - **Upstream changes:** Literal parsers and supported build layouts may require updates when upstream changes. MXE's own compiler compatibility, dependencies and package recipes can limit the host versions that work.
 - **Toolchain integrity:** MXE validates its package downloads through its recipes. Git revisions, patch differences and selected auxiliary files are checked; existing cached binaries are not individually rehashed. Branch-based dependencies such as NVENC are not independently pinned to immutable commits by upstream.
