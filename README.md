@@ -142,7 +142,7 @@ These records do not constitute a full integrity verification of the entire MXE 
 
 ## Requirements
 
-- A 64-bit x86 Linux system with Bash, APT, dpkg and a compatible GNU/Linux userspace. Debian and Ubuntu are the primary intended distributions. Other APT-based distributions may work if the package mapping and upstream toolchain are compatible. No distribution version is hardcoded as a support gate.
+- Linux (x64), with Bash, APT and dpkg. Debian and Ubuntu are the primary supported distributions. Other APT-based distributions may also work, provided that the required packages and upstream toolchain are compatible. No specific distribution version is enforced.
 - Run as a normal user. Administrative privileges via `sudo` are needed only to provision missing host packages or enable explicitly requested package repositories. On a minimal Debian installation without sudo, an administrator must install it and grant the user access first.
 - A writable workspace with short paths without spaces or shell metacharacters, and sufficient disk space for the MXE toolchain, source, package downloads, object files and ZIPs.
 - Internet access for the initial source checkout, missing packages and uncached upstream dependencies.
@@ -235,7 +235,18 @@ bash ./bootstrap_and_build_interactive.sh --enable-universe
 
 ## AI Agent Support
 
-Project-specific instructions are provided in [AGENTS.md](AGENTS.md) and [CLAUDE.md](CLAUDE.md). The synchronized skills under `.agents/skills/` and `.claude/skills/` document dynamic toolchain resolution, APT compatibility, source acquisition, Windows cross-compilation, integrity and testing requirements. They are for repository maintenance and are not required to run the bootstrapper.
+This repository includes project-specific instructions and skills for AI-assisted development, code review, maintenance, documentation and testing.
+
+- [`AGENTS.md`](AGENTS.md): shared engineering instructions and mandatory project skill for Codex and compatible agents.
+- [`CLAUDE.md`](CLAUDE.md): Claude Code entry point for the same shared instructions.
+- [`.agents/skills/avidemux-build-bootstrapper/`](.agents/skills/avidemux-build-bootstrapper/): project skill and technical references for Codex and compatible agents.
+- [`.claude/skills/avidemux-build-bootstrapper/`](.claude/skills/avidemux-build-bootstrapper/): synchronized equivalent skill for Claude Code.
+
+The guidance covers Bash and APT-based Linux compatibility, source acquisition, dynamic MXE toolchain resolution, selective Qt5 and Qt6 dependency provisioning, upstream patch management, incremental compilation, toolchain and cache reuse, cache and download integrity, Windows cross-compilation, portable distribution packaging, regression verification, and release preparation.
+
+Future toolchain design requirements are distinguished from implemented features. Both skill copies must be kept synchronized.
+
+These files are for contributors and AI agents only. They are not required to run the standalone build script and do not introduce additional runtime dependencies.
 
 ## Testing & Known Limitations
 
