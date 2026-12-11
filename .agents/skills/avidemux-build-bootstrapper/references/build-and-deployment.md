@@ -1,0 +1,7 @@
+# Build and deployment
+
+Use the supported upstream Makefile-based Qt5 and Qt6 MXE cross-build scripts, not a duplicated CMake build graph. Select the Windows x64 target. Use independent Qt-specific build object directories outside source, with --rebuild to retain compatible objects. Native Qt lrelease must be the correct major and generate a nonempty translation file; provide stable QTDIR/bin/lrelease adapter when required. Never run Windows Qt tools on Linux in place of native tools.
+
+Default all CPUs; pass explicit JOBS to MXE and use a process-scoped nproc adapter for upstream argument-free calls. Do not silently cap jobs or set CPU affinity. --jobs is a requested compiler parallelism count, not a hard memory/CPU limit.
+
+Upstream recreates generated MXE usr/<target>/out/avidemux. Do not promise this working prefix is preserved; exported ZIPs are preserved. For Both, copy/validate each Qt artifact before the next build overwrites the working prefix. Require a fresh ZIP produced by the selected run, verify CRCs, nonempty essential runtime files and AMD64 PE headers, generate SHA256SUMS.txt and build-info.txt, and move staging to a new timestamped output only after success. No release publishing or signing. Qt6 is experimental pending real cross-build and Windows validation.

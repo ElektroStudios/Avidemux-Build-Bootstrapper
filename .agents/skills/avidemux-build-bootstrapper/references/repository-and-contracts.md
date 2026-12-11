@@ -1,0 +1,7 @@
+# Repository and contracts
+
+The bootstrapper builds the official Avidemux Windows x64 portable distribution from Linux. Debian and Ubuntu are primary intended hosts; other APT/dpkg hosts are best-effort. No fixed distribution release whitelist. Detect x86-64 architecture, amd64 userspace, APT capabilities, actual package candidates and compatible tools. No Linux native, x86, ARM64 or installer targets unless separately designed and tested.
+
+Maintain `bootstrap_and_build_interactive.sh`, `README.md`, `AGENTS.md`, `CLAUDE.md`, `.gitignore` and identical `.agents`/`.claude` skill trees. Default standalone checkout `avidemux2/`; sibling `avidemux-toolchain/` for cache, objects and logs; sibling `avidemux-build/` for timestamped outputs. Keep clone staging ignored. Custom locations may require their own ignore rules. Do not add placeholder screenshots.
+
+Targets: Qt5, Qt6, Both. Single-family targets request only common and selected-family MXE packages; Both requests the full declared list. All targets reuse the same compatible MXE root. Explicit menu input; no Enter default; 0 cancels. Confirmation precedes provisioning. `--assume-yes` requires an explicit target. Preserve `--repo-dir`, `--base-dir`, `--dist-dir`, `--mxe-root`, `--target`, `--update-source`, `--no-install`, `--enable-universe`, `--jobs`, `--assume-yes`, `--no-pause`, `--help`. Keep documentation and parser synchronized.

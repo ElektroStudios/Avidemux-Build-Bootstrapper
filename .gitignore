@@ -1,0 +1,5 @@
+# Local source, generated binaries and reusable toolchain cache.
+/avidemux2/
+/avidemux-build/
+/avidemux-toolchain/
+/.avidemux-clone-*/
