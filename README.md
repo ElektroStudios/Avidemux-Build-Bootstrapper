@@ -4,13 +4,18 @@
 
 ## Overview
 
-This repository provides two standalone, interactive scripts designed to build portable Windows x64 editions of [Avidemux](https://github.com/mean00/avidemux2) from the official source code.
+This repository provides two standalone, interactive scripts to build portable Windows x64 editions of [Avidemux](https://github.com/mean00/avidemux2) from the official source code.
 
-- **Windows** — [avidemux-build-bootstrapper.ps1](src/Windows/avidemux-build-bootstrapper.ps1) runs the build in a dedicated Debian 13 environment using WSL2 or VMware Workstation.
-- **Linux** — [avidemux-build-bootstrapper.sh](src/Linux/avidemux-build-bootstrapper.sh) runs directly on Debian, Ubuntu and compatible APT-based systems.
+| Host OS | Script | Build Environment |
+|---|---|---|
+| **Windows** | [`avidemux-build-bootstrapper.ps1`](src/Windows/avidemux-build-bootstrapper.ps1) | Dedicated Debian 13 guest via WSL2 or VMware Workstation. |
+| **Linux** | [`avidemux-build-bootstrapper.sh`](src/Linux/avidemux-build-bootstrapper.sh) | Native execution on Debian, Ubuntu, and compatible APT-based distros. |
 
-Both scripts read the build requirements from the selected Avidemux revision, prepare the MXE cross-compiler and run the upstream packaging scripts. You only need the script for your host system.
+Both scripts inspect the build requirements for the selected Avidemux revision, set up the MXE cross-compiler, and run the upstream packaging scripts automatically.
 
+> [!NOTE]
+> You only need the script that matches your host operating system.
+> 
 ## Motivation
 
 I wanted to build the latest Avidemux commits for Windows without having to set up a Linux VM by hand or reconstruct the MXE toolchain for every build.
