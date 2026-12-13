@@ -24,7 +24,7 @@ My goal is a convenient and repeatable build experience: select the desired dist
 
 The first build can take several hours. Both scripts use all available logical processors by default and reuse compatible downloads, compiled packages and application build files on subsequent runs.
 
-See also my other [Build Bootstrapper projects](https://github.com/ElektroStudios?tab=repositories&q=Bootstrapper) for a similar approach to Windows build automation.
+See also my other [Build Bootstrapper projects](https://github.com/ElektroStudios?tab=repositories&q=Bootstrapper&type=public&sort=name) for a similar approach to Windows build automation.
 
 ## Screenshots
 
