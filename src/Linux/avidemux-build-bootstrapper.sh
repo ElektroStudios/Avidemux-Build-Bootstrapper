@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Version: 1.0
+# Version: 1.1
 # Copyright 2026 ElektroStudios
 # SPDX-License-Identifier: MIT
 # Cross-compile the official Avidemux source for Windows x64 on APT-based Linux.
