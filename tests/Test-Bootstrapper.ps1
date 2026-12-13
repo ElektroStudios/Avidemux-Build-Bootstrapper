@@ -231,7 +231,7 @@ try {
     Check ((Test-VmwareFilesystemCapacity 46GB 50) -and -not (Test-VmwareFilesystemCapacity 4GB 50)) '50 GB disk permits filesystem overhead but rejects unexpanded image'
     $diskParam=$ast.ParamBlock.Parameters | Where-Object {$_.Name.VariablePath.UserPath -eq 'VmDiskGB'}
     Check ((Test-VmwareFilesystemCapacity 92GB 100) -and -not (Test-VmwareFilesystemCapacity 46GB 100)) '100 GB disk permits filesystem overhead but rejects incomplete expansion'
-    Check ($diskParam.DefaultValue.Value -eq 100) 'Default VMware disk capacity is 100 GB' 
+    Check ($diskParam.DefaultValue.Value -eq 50) 'Default VMware disk capacity is 50 GB' 
     Check ((Get-VmwareMemoryMB 48 36) -eq 36864) 'Explicit VMware RAM'
     Reject { Get-VmwareMemoryMB 16 15 } 'Leave sufficient host RAM'
     $cfg=New-VmwareConfig 16 36864

@@ -71,7 +71,7 @@ In addition to resolver-only fixtures, execute the actual script parameter block
 
 ## VMware resource policy regression
 
-Test new guest default disk 100 GB, explicit smaller/larger capacities, rejection of a disk smaller than the source image, filesystem growth relative to the selected capacity (including 50 GB and 100 GB disks with smaller usable filesystems), low free-space warning, 60% of available RAM rounded down to whole GiB, current available RAM and minimum host-headroom caps, explicit RAM override, low available RAM and default zero swap. Verify existing disk, explicit RAM and swap are reported and reused without mutation, and no WSL settings change. Confirm the effective guest CPU count and all-job default remain unchanged. Actual peak MXE disk/RAM usage depends on the selected upstream graph; record measured usage separately.
+Test new guest default disk 50 GB, explicit smaller/larger capacities, rejection of a disk smaller than the source image, filesystem growth relative to the selected capacity (including 50 GB and 100 GB disks with smaller usable filesystems), low free-space warning, 60% of available RAM rounded down to whole GiB, current available RAM and minimum host-headroom caps, explicit RAM override, low available RAM and default zero swap. Verify existing disk, explicit RAM and swap are reported and reused without mutation, and no WSL settings change. Confirm the effective guest CPU count and all-job default remain unchanged. Actual peak MXE disk/RAM usage depends on the selected upstream graph; record measured usage separately.
 
 ## Windows download transport regression
 
