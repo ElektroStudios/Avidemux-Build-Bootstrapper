@@ -97,7 +97,7 @@ By default, each standalone build publishes its ZIP files, checksums and build r
 
 ### Command-line options
 
-| Windows&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Linux&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Purpose |
+| Windows&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Linux&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Purpose |
 |---|---|---|
 | `-Target Qt6` | `--target Qt6` | Select Qt5, Qt6 or Both directly. |
 | `-Jobs 8` | `--jobs 8` | Limit compiler parallelism. |
@@ -136,7 +136,9 @@ bash ./avidemux-build-bootstrapper.sh --repo-dir ~/avidemux2 --target Qt6
 
 ## AI Agent Support
 
-[AGENTS.md](AGENTS.md), [CLAUDE.md](CLAUDE.md) and the [regression tests](tests/) are for contributors. The [tools](tools/) directory contains the guest script embedded in the PowerShell download and the utility that refreshes it. Neither bootstrapper reads files from `tools/` at runtime.
+Contributors can use [AGENTS.md](AGENTS.md) or [CLAUDE.md](CLAUDE.md) for project guidance and [tests/](tests/) for regression checks. These files are optional when running the standalone script.
+
+The [tools](tools/) directory contains the guest script embedded in the PowerShell download and the utility that refreshes it. Neither bootstrapper reads files from `tools/` at runtime.
 
 ## Disclaimer
 
@@ -146,4 +148,4 @@ This independent project is unaffiliated with the Avidemux developers. Redistrib
 
 ## License
 
-[MIT License](LICENSE)
+This project is licensed under the **MIT License** (`MIT`). See the [LICENSE](LICENSE) file for details.
