@@ -6,7 +6,7 @@
 
 This repository provides two standalone, interactive scripts to build portable Windows x64 editions of [Avidemux](https://github.com/mean00/avidemux2) from the official source code.
 
-| Host OS | Script&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Build Environment |
+| Host OS | Script&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Build Environment |
 |---|---|---|
 | **Windows** | [`avidemux-build-bootstrapper.ps1`](src/Windows/avidemux-build-bootstrapper.ps1) | Dedicated Debian 13 guest via WSL2 or VMware Workstation. |
 | **Linux** | [`avidemux-build-bootstrapper.sh`](src/Linux/avidemux-build-bootstrapper.sh) | Native execution on Debian, Ubuntu, and compatible APT-based distros. |
