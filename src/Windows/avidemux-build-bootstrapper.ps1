@@ -1,12 +1,78 @@
-﻿#requires -Version 5.1
+﻿<#PSScriptInfo
+.VERSION 1.1
+#>
+
+# Copyright 2026 ElektroStudios
+
+# SPDX-License-Identifier: MIT
+
+#Requires -Version 5.1
+
 <#
 .SYNOPSIS
-    Standalone Avidemux Windows x64 cross-compilation bootstrapper using WSL2 or VMware Workstation.
+    Acquires, cross-compiles and packages Avidemux for Windows x64.
 .DESCRIPTION
-    Version: 1.1
-    Copyright 2026 ElektroStudios. SPDX-License-Identifier: MIT
-    Provisions an owned Debian 13 build guest with WSL2 or VMware Workstation and
-    executes the embedded versioned Linux engine. No Docker, Git or PowerShell 7 needed on Windows.
+    Uses the official mean00/avidemux2 master branch or an explicitly selected checkout.
+    Automatically provisions a dedicated Debian build environment using WSL2 or VMware Workstation.
+    Resolves MXE toolchain requirements, dependencies and patches from upstream build scripts.
+    Reuses compatible toolchains, downloaded dependencies and incremental build objects.
+    Generates verified portable ZIP distributions without deleting previous builds.
+    Embeds all required Bash scripts for standalone execution.
+.PARAMETER Target
+    Qt5, Qt6 or Both. Omit for an interactive menu.
+.PARAMETER Backend
+    Auto, WSL or VMware. Defaults to Auto.
+    Automatically selects a virtualization backend based on host capabilities.
+.PARAMETER VmDiskGB
+    Maximum capacity of the dynamically allocated VMware virtual disk in GB.
+    Defaults to 100 GB. Applies only when creating a new virtual machine.
+.PARAMETER BaseDir
+    Persistent Windows directory for managed Linux environments and verified image downloads.
+    Defaults to %LOCALAPPDATA%\Avidemux-Build-Bootstrapper\environment.
+.PARAMETER DistDir
+    External timestamped output parent for compiled distributions and build reports.
+    Defaults to avidemux-build beside the script.
+.PARAMETER RepoDir
+    Existing Avidemux Git checkout to build as-is.
+    Requires a Linux path inside the selected build environment.
+.PARAMETER MxeRoot
+    Existing compatible MXE toolchain directory to reuse.
+    Requires a Linux path inside the selected build environment.
+.PARAMETER Jobs
+    Number of parallel compilation jobs.
+    Defaults to all available logical processors.
+.PARAMETER UpdateSource
+    Fast-forward a clean official standalone checkout only.
+    Cannot be combined with -RepoDir.
+.PARAMETER NoInstall
+    Do not provision virtualization software, Linux environments, build dependencies
+    or MXE toolchains. Requires an existing compatible build environment.
+    Git and upstream build tools may still access the network.
+.PARAMETER AllowWslRestart
+    Authorize global WSL resource configuration changes and shutdown when required.
+    Affects all running WSL distributions.
+.PARAMETER MemoryGB
+    Explicit VMware guest memory allocation or global WSL2 memory limit in GiB.
+    Automatic VMware allocation targets 60% of currently available host RAM,
+    subject to minimum host memory requirements.
+.PARAMETER SwapGB
+    Additional VMware guest swap or global WSL2 swap allocation in GiB.
+    VMware defaults to no additional swap. Applies only at virtual machine creation.
+.PARAMETER RestartIfNeeded
+    Authorize an automatic Windows restart when required during WSL2 setup
+    and resume the previously confirmed configuration after signing in.
+.PARAMETER AssumeYes
+    Skip the main confirmation prompt. Requires an explicit Target or ExportRun.
+    VMware installation still requires separate confirmation.
+.PARAMETER NoPause
+    Do not wait for Enter on exit.
+.PARAMETER Resume
+    Resume a previously confirmed build configuration after a Windows restart.
+.PARAMETER ExportRun
+    Export a previously completed Linux build using its unique run identifier.
+    Reuses existing build artifacts without recompiling or provisioning dependencies.
+.PARAMETER Help
+    Display command-line usage information and exit.
 #>
 [CmdletBinding()]
 param(
