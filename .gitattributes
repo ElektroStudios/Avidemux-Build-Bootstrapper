@@ -1,4 +1,6 @@
+src/Windows/*.ps1 text eol=crlf linguist-language=PowerShell linguist-detectable=true linguist-generated=false linguist-vendored=false
 src/Linux/*.sh text eol=lf
+
 tests/*.sh text eol=lf
 tools/*.sh text eol=lf
 tools/*.py text eol=lf
