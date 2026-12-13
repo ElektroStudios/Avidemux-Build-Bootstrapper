@@ -15,9 +15,11 @@ Both scripts read the build requirements from the selected Avidemux revision, pr
 
 I wanted to build the latest Avidemux commits for Windows without having to set up a Linux VM by hand or reconstruct the MXE toolchain for every build.
 
+My goal is a convenient and repeatable build experience: select the desired distribution, let the script handle the necessary setup and compilation, and obtain the resulting executables without manually installing the build tools.
+
 The first build can take several hours. Both scripts use all available logical processors by default and reuse compatible downloads, compiled packages and application build files on subsequent runs.
 
-See also my other [Build Bootstrapper projects](https://github.com/ElektroStudios?tab=repositories&q=Bootstrapper).
+See also my other [Build Bootstrapper projects](https://github.com/ElektroStudios?tab=repositories&q=Bootstrapper) for a similar approach to Windows build automation.
 
 ## Screenshots
 
@@ -58,13 +60,14 @@ _These screenshots may show an earlier version of the script._
 
 - **Windows** — Windows 10 version 2004 or later, or Windows 11, with 64-bit Windows PowerShell 5.1, hardware virtualization and local NTFS storage for the guest. A Windows VM needs nested virtualization.
 - **Linux** — x86-64 Linux with Bash, APT and dpkg. Run as a regular user with sudo access for package installation. Use short Linux paths without spaces or shell metacharacters.
-- **Both** — Internet access for uncached dependencies and enough space for the source, compiler cache and build files.
+
+- Internet access for uncached dependencies and enough space for the source, compiler cache and build files.
 
 ## Automatic setup
 
 On Windows, the script selects WSL2 or VMware Workstation and provisions a dedicated Debian guest. It can install missing components. Windows feature changes can require administrator approval and a restart. VMware installation always requires separate confirmation.
 
-The VMware disk grows as needed up to 100 GB by default. Automatic memory allocation targets 60% of currently available host RAM, rounded down to whole GiB. The script shuts down a guest it starts and leaves an already running guest on.
+The VMware disk grows as needed up to 50 GB by default. Automatic memory allocation targets 60% of currently available host RAM, rounded down to whole GiB.
 
 On Linux, the script checks installed tools and uses APT to install missing packages. Both entry points prepare only the MXE packages needed for the selected targets.
 
@@ -94,7 +97,7 @@ By default, each standalone build publishes its ZIP files, checksums and build r
 
 ### Command-line options
 
-| Windows | Linux | Purpose |
+| Windows&nbsp;&nbsp; | Linux&nbsp;&nbsp; | Purpose |
 |---|---|---|
 | `-Target Qt6` | `--target Qt6` | Select Qt5, Qt6 or Both directly. |
 | `-Jobs 8` | `--jobs 8` | Limit compiler parallelism. |
