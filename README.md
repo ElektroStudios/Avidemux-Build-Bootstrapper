@@ -63,10 +63,20 @@ _These screenshots may show an earlier version of the script._
 
 ## Requirements
 
-- **Windows** — Windows 10 version 2004 or later, or Windows 11, with 64-bit Windows PowerShell 5.1, hardware virtualization and local NTFS storage for the guest. A Windows VM needs nested virtualization.
-- **Linux** — x86-64 Linux with Bash, APT and dpkg. Run as a regular user with sudo access for package installation. Use short Linux paths without spaces or shell metacharacters.
+### Common
+- **Network:** Internet access for downloading uncached dependencies.
+- **Storage:** Sufficient free disk space for source code, compiler cache, and build artifacts.
 
-- Internet access for uncached dependencies and enough space for the source, compiler cache and build files.
+### Windows
+- **OS:** Windows 10 (version 2004 or later) or Windows 11.
+- **Shell:** 64-bit Windows PowerShell 5.1.
+- **Virtualization:** Hardware virtualization enabled (nested virtualization is required if running inside a Windows VM).
+- **Storage:** Local NTFS drive for the guest environment.
+
+### Linux
+- **Architecture & Tools:** x86-64 Linux with `bash`, `apt`, and `dpkg`.
+- **Permissions:** Regular user account with `sudo` privileges for package installation.
+- **Paths:** Short Linux paths without spaces or shell metacharacters.
 
 ## Automatic setup
 
