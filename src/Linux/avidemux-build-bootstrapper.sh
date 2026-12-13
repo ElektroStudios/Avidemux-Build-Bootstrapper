@@ -13,12 +13,23 @@ STAGE='Initial checks'
 LOG='' RUN_DIR='' OUTPUT_STAGE='' CLONE_STAGE='' MXE_STAGE=''
 NO_PAUSE=false CANCELLED=false
 
-step() { STAGE=$*; printf '\n=== %s ===\n' "$STAGE"; }
+MENU_GAP_WRITTEN=false
+step() {
+    STAGE=$*
+    if [[ $MENU_GAP_WRITTEN == false ]]; then printf '\n'; fi
+    MENU_GAP_WRITTEN=false
+    printf '=== %s ===\n' "$STAGE"
+}
+read_choice() {
+    read -r -p "$1" choice || die 'Input closed.'
+    printf '\n'
+    MENU_GAP_WRITTEN=true
+}
 die() { printf '\nERROR [%s]: %s\n' "$STAGE" "$*" >&2; exit 1; }
 usage() {
     cat <<'HELP'
-Avidemux Interactive Build Bootstrapper 1.0
-Usage: bash bootstrap_and_build_interactive.sh [options]
+Avidemux Build Bootstrapper (Bash engine 1.0)
+Usage: bash avidemux-build-bootstrapper.sh [options]
 
   --repo-dir <path>     Build an existing Avidemux checkout as-is.
   --base-dir <path>     Reusable toolchain, build objects and log directory.
@@ -59,6 +70,15 @@ on_error() {
     fi
     printf 'Completed MXE packages and Avidemux build objects are retained.\n' >&2
     exit "$rc"
+}
+publication_path() {
+    local base="$1/$(date '+%Y∕%m∕%d %H∶%M∶%S')" dest n=1
+    dest=$base
+    while [[ -e $dest || -L $dest ]]; do
+        (( ++n ))
+        dest="$base ($n)"
+    done
+    printf '%s\n' "$dest"
 }
 source_layout() { [[ -f $1/bootStrapCrossMingwQt5_mxe.sh && -d $1/avidemux_core && -f $1/mxe/mxe-setup.sh ]]; }
 canonical() { realpath -m -- "$1"; }
@@ -314,12 +334,30 @@ main() {
     if [[ -n $mxe_arg ]]; then MXE=$(canonical "$mxe_arg"); [[ -d $MXE ]] || die 'The explicit --mxe-root does not exist.'; safe_path "$MXE"; separate "$MXE" "$SRC"; separate "$MXE" "$DIST"; if within "$BASE" "$MXE"; then die 'MXE cannot contain the base directory.'; fi; fi
     if [[ -z $target ]]; then
         [[ -t 0 ]] || die 'An interactive console or explicit --target is required.'
-        printf '\nSelect build target:\n  [1] Windows x64 (Qt5)\n  [2] Windows x64 (Qt6)\n  [3] Both\n\n  [0] Exit\n\n'
-        while true; do read -r -p 'Select an option [0-3]: ' choice || die 'Input closed.'; case $choice in 0) CANCELLED=true; return;; 1) target=Qt5; break;; 2) target=Qt6; break;; 3) target=Both; break;; esac; done
+        printf '\nSelect build target:\n\n  [1] Windows x64 (Qt5)\n  [2] Windows x64 (Qt6)\n  [3] Both\n\n  [0] Exit\n\n'
+        while true; do
+            read_choice 'Select an option [0-3]: '
+            case $choice in
+                0) CANCELLED=true; return;;
+                1) target=Qt5; break;;
+                2) target=Qt6; break;;
+                3) target=Both; break;;
+                *) echo 'Enter 0, 1, 2 or 3.';;
+            esac
+        done
     fi
     step 'Avidemux - Build configuration'
     printf 'Source       : %s\nSource mode  : %s\nToolchain    : %s\nExisting MXE : %s\nOutput       : %s\nTarget       : %s (Windows x64)\nHost         : %s %s\nJobs         : %s\nUpdate       : %s\nInstall      : %s\n' "$SRC" "$([[ $standalone == true ]] && echo Standalone || echo 'Existing checkout')" "$BASE" "${mxe_arg:-Automatic}" "$DIST" "$target" "$DISTRO_ID" "$DISTRO_VERSION" "$jobs" "$update" "$([[ $NO_INSTALL == true ]] && echo false || echo true)"
-    if [[ $assume == false ]]; then while true; do read -r -p 'Continue? [Y/N]: ' choice || die 'Input closed.'; case $choice in y|Y) break;; n|N) CANCELLED=true; return;; esac; done; fi
+    if [[ $assume == false ]]; then
+        while true; do
+            read_choice 'Continue? [Y/N]: '
+            case $choice in
+                y|Y) break;;
+                n|N) CANCELLED=true; return;;
+                *) echo 'Enter Y or N.';;
+            esac
+        done
+    fi
     mkdir -p -- "$BASE/logs" "$DIST"
     LOG=$(mktemp "$BASE/logs/build-$(date +%Y%m%d-%H%M%S)-XXXXXX.log")
     exec > >(tee -a "$LOG") 2>&1
@@ -462,7 +500,7 @@ PY_CMAKE
     fi
     local -a qts; case $target in Qt5) qts=(5);; Qt6) qts=(6);; Both) qts=(5 6);; esac
     local qt tool build_dir bootstrap archive stamp candidate; local -a archives args
-    OUTPUT_STAGE=$(mktemp -d "$DIST/.package-XXXXXX")
+    OUTPUT_STAGE=$(mktemp -d "$DIST/.staging-XXXXXX")
     for qt in "${qts[@]}"; do
         step "Checking Qt$qt toolchain"
         [[ -f $PREFIX/qt$qt/lib/cmake/Qt$qt/Qt${qt}Config.cmake && -s $PREFIX/qt$qt/bin/Qt${qt}Core.dll ]] || die "Missing MXE Qt$qt."
@@ -503,7 +541,12 @@ PY_CMAKE
     [[ $source_diff == "$final_diff" ]] || die 'Tracked source changes differ after compilation.'
     read_requirements "$SRC" > "$RUN_DIR/requirements-final"; cmp -s "$RUN_DIR/requirements" "$RUN_DIR/requirements-final" || die 'Upstream toolchain requirements changed during compilation.'
     (cd "$OUTPUT_STAGE"; sha256sum -- *.zip > SHA256SUMS.txt; printf 'Avidemux commit: %s\nTracked source diff SHA-256: %s\nTarget: %s\nMXE revision: %s\nGCC plugin: %s\nlibaom: %s\nNVENC ref: %s\nHost: %s %s\nJobs: %s\nMXE root: %s\nLog: %s\n' "$source_commit" "$source_diff" "$target" "$MXE_REV" "$GCC_PLUGIN" "$AOM_VERSION" "$NV_REF" "$DISTRO_ID" "$DISTRO_VERSION" "$jobs" "$MXE" "$LOG" > build-info.txt; cat SHA256SUMS.txt >> build-info.txt)
-    stamp=$DIST/$(date +%Y-%m-%d_%H-%M-%S-%N)-$target
+    if [[ ${AVIDEMUX_GUEST_RUN:-0} == 1 ]]; then
+        # The private guest marker carries target identity for verified re-export.
+        stamp=$DIST/$(date +%Y-%m-%d_%H-%M-%S-%N)-$target
+    else
+        stamp=$(publication_path "$DIST")
+    fi
     [[ ! -e $stamp ]] || die 'Output directory already exists.'
     mv -T -- "$OUTPUT_STAGE" "$stamp"; OUTPUT_STAGE=''
     step 'Build completed'; printf 'Output: %s\nLog: %s\n' "$stamp" "$LOG"

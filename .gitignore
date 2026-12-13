@@ -1,5 +1,39 @@
-# Local source, generated binaries and reusable toolchain cache.
-/avidemux2/
+# Generated beside each standalone entry point.
+/src/Windows/avidemux-build/
+/src/Windows/.export-*/
+/src/Linux/avidemux-build/
+/src/Linux/avidemux2/
+/src/Linux/avidemux-toolchain/
+/src/Linux/.avidemux-clone-*/
+
+# Local build outputs, guest data, cache and diagnostic artifacts.
 /avidemux-build/
 /avidemux-toolchain/
-/.avidemux-clone-*/
+/avidemux2/
+/environment/
+/wsl/
+/downloads/
+/.export-*/
+/pending.json
+/instance.json
+*.vhdx
+*.part
+*.log
+*.tmp
+*.bak
+__pycache__/
+
+/vmware/
+/vmware-downloads/
+*.vmdk
+*.vmx
+*.vmem
+*.vmss
+*.vmsn
+*.nvram
+*.vmsd
+*.lck/
+
+# AI submitted artifacts
+commit.txt
+release*notes.md

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Fast regression tests; no network, package installation or real MXE compilation.
 set -Eeuo pipefail
-source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)/bootstrap_and_build_interactive.sh"
+source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)/src/Linux/avidemux-build-bootstrapper.sh"
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
 count=0
@@ -77,4 +77,10 @@ printf 'wrong identity\n' > "$state"
 if (read_mxe_coverage "$state" "$expected") >/dev/null 2>&1; then fail mismatch; fi
 [[ $(cat "$state") == 'wrong identity' ]] || fail state-mutated
 check 'Incompatible state rejected without mutation'
+date() { printf '%s' '2026∕12∕13 04∶02∶01'; }
+first=$(publication_path "$work")
+[[ $first == "$work/2026∕12∕13 04∶02∶01" ]] || fail timestamp
+mkdir "$first" "$first (2)"
+[[ $(publication_path "$work") == "$first (3)" ]] || fail collision
+check 'Reuse the Windows publication format and keep earlier builds'
 printf '\n%d fast regression tests passed. No real MXE build was performed.\n' "$count"
