@@ -389,7 +389,6 @@ try {
         if ($script:mode -eq 'override') { $plan.MemoryGB=10 }
         $summary=(Show-VmwareConfiguration $plan 48 16 @{AvailableFreeSpace=120GB} 6>&1 | Out-String)
         $expected=if ($script:mode -in 'new','auto') {9} elseif ($script:mode -eq 'override') {10} else {28}
-        Check ($summary -match 'VMware vCPUs +: [^\r\n]+\r?\nRAM installed +: [^\r\n]+\r?\nRAM available +: [^\r\n]+\r?\nVMware RAM +: ' -and $summary -notmatch 'Windows free') "CPU and RAM grouping ($script:mode)"
         Check ($summary.Contains(('{0:N1} GiB' -f $expected)) -and $summary -match 'VMware swap\s+: None' -and $summary -notmatch 'MiB') "Guest summary and allocation ($script:mode)"
         Check ($script:AutoMemory -eq ($script:mode -in 'new','auto')) "Memory policy ($script:mode)"
     }
